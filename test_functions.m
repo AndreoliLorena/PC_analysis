@@ -3,7 +3,7 @@
 
 %% First get access to functions folders and load common files
 clear;clc;
-git_folder = "/Users/lorena-andreoli/Documents/GitHub/PhD_project"; % that's on my desktop, change if laptop or other computer
+git_folder = "/Users/lorena-andreoli/Documents/GitHub/PC_analysis"; % that's on my desktop, change if laptop or other computer
 addpath(genpath(git_folder)); % add folders and subfolders to path
 data_folder = append(git_folder,'/sample_data');
 cd (data_folder); %goes to folder with data
@@ -95,7 +95,7 @@ end
 
 %% Now stability analysis between sessions - not finalised yet
 % clear;clc;
-% git_folder = '/Users/lorena-andreoli/Documents/GitHub/PhD_project'; % that's on my desktop, change if laptop or other computer
+% git_folder = '/Users/lorena-andreoli/Documents/GitHub/PC_analysis'; % that's on my desktop, change if laptop or other computer
 % addpath(genpath(git_folder)); % add folders and subfolders to path
 % data_folder = append(git_folder,'/sample_data');
 % cd 'data_folder'; %goes to folder with data
