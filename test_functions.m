@@ -5,7 +5,7 @@
 clear;clc;
 git_folder = "/Users/lorena-andreoli/Documents/GitHub/PC_analysis"; % that's on my desktop, change if laptop or other computer
 addpath(genpath(git_folder)); % add folders and subfolders to path
-data_folder = append(git_folder,'/sample_data');
+data_folder = "/Volumes/bucket/UusisaariU/DATASHARING/CommonDataShare/Lorena";
 cd (data_folder); %goes to folder with data
 
 number_of_shuffles=1000; %use later for PC analysis
@@ -38,13 +38,13 @@ for i = 1:length(list_of_animals)
         
         %get name of all csv files in the folder
         CSV_Events_File=ls('*events.csv*');
-        CSV_Events_File(end)=[]; %I don't know what but it has one extra character when using ls and this fixes it
+        CSV_Events_File(end)=[]; %remove \n at the end
         GPIO_CSV_File=ls('*GPIO.csv*');
-        GPIO_CSV_File(end)=[]; %I don't know what but it has one extra character when using ls and this fixes it
+        GPIO_CSV_File(end)=[]; %remove \n at the end
         Traces_CSV_File=ls('*traces.csv*');
-        Traces_CSV_File(end)=[]; %I don't know what but it has one extra character when using ls and this fixes it
+        Traces_CSV_File(end)=[]; %remove \n at the end
         props_Traces_CSV_File=ls('*traces-props.csv*');
-        props_Traces_CSV_File(end)=[]; %I don't know what but it has one extra character when using ls and this fixes it
+        props_Traces_CSV_File(end)=[]; %remove \n at the end
  
 
         %run a little sanity check to see if the TTLs in inscopix and neuralynx are the same. A -1 to 1 difference in number of frames is ok and expected
