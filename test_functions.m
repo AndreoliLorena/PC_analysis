@@ -37,14 +37,14 @@ for i = 1:length(list_of_animals)
         load('GPIO_TTLs.mat');%loads the start,end and choice sensor TTLs
         
         %get name of all csv files in the folder
-        CSV_Events_File=ls('*events.csv*');
-        CSV_Events_File(end)=[]; %remove \n at the end
-        GPIO_CSV_File=ls('*GPIO.csv*');
-        GPIO_CSV_File(end)=[]; %remove \n at the end
-        Traces_CSV_File=ls('*traces.csv*');
-        Traces_CSV_File(end)=[]; %remove \n at the end
-        props_Traces_CSV_File=ls('*traces-props.csv*');
-        props_Traces_CSV_File(end)=[]; %remove \n at the end
+        CSV_Events_temp=dir('*events.csv*');
+        CSV_Events_File=CSV_Events_temp(end).name; 
+        GPIO_CSV_temp=dir('*GPIO.csv*');
+        GPIO_CSV_File=GPIO_CSV_temp(end).name;
+        Traces_CSV_temp=dir('*traces.csv*');
+        Traces_CSV_File=Traces_CSV_temp(end).name;
+        props_Traces_CSV_temp=dir('*traces-props.csv*');
+        props_Traces_CSV_File=props_Traces_CSV_temp(end).name;
  
 
         %run a little sanity check to see if the TTLs in inscopix and neuralynx are the same. A -1 to 1 difference in number of frames is ok and expected
